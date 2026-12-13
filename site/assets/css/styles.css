@@ -26,10 +26,10 @@ section{padding:110px 0;position:relative}
 nav{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
 nav.scrolled{background:rgba(7,11,20,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--line)}
 .nav-in{display:flex;align-items:center;justify-content:space-between;height:72px}
-.logo{display:flex;align-items:center;gap:10px;font-family:"Space Grotesk";font-weight:700;font-size:1.15rem}
-.logo-mark{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;
+.logo{display:flex;align-items:center;gap:12px;font-family:"Space Grotesk";font-weight:700;font-size:1.6rem;line-height:1.1}
+.logo-mark{width:44px;height:44px;border-radius:11px;font-size:1.3rem;display:grid;place-items:center;
   background:linear-gradient(135deg,var(--accent),var(--accent2));color:#071018;font-weight:700}
-.logo small{display:block;font-family:Inter;font-weight:500;font-size:.68rem;color:var(--muted);letter-spacing:.12em;text-transform:uppercase}
+.logo small{display:block;font-family:Inter;font-weight:600;font-size:.75rem;color:var(--muted);letter-spacing:.18em;text-transform:uppercase;margin-top:2px}
 .nav-links{display:flex;gap:30px;font-size:.92rem;color:var(--muted)}
 .nav-links a:hover{color:var(--text)}
 .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:10px;font-weight:600;font-size:.93rem;transition:transform .2s,box-shadow .2s,background .2s;cursor:pointer;border:none;font-family:inherit}
