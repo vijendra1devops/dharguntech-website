@@ -1,0 +1,13 @@
+services:
+  web:
+    build: .
+    image: dharguntech-web:latest
+    container_name: dharguntech-web
+    ports:
+      - "${HOST_PORT:-8080}:8080"   # container always listens on 8080
+    env_file:
+      - .env
+    restart: unless-stopped
+    # Edit page text without rebuilding: uncomment, change site/content/content.json, refresh browser
+    # volumes:
+    #   - ./site/content:/usr/share/nginx/html/content:ro

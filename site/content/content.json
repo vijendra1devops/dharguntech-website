@@ -1,0 +1,132 @@
+{
+  "sections": {
+    "services":   { "eyebrow": "// what we run for you", "title": "Three managed services. One accountable partner.", "text": "Pick one or combine all three. Each engagement starts with an assessment and ends with clear reports on what improved." },
+    "clouds":     { "eyebrow": "// multi-cloud, no lock-in", "title": "Fluent in every major cloud.", "text": "We work with the native services of each provider and keep the operating model consistent across them." },
+    "operations": { "eyebrow": "// operations & observability", "title": "Know before your users do.", "text": "A complete operations layer — automate the routine, see everything, and respond fast when something breaks." },
+    "process":    { "eyebrow": "// how we work", "title": "From assessment to steady state in weeks.", "text": "" },
+    "engagement": { "eyebrow": "// engagement models", "title": "Flexible ways to work together.", "text": "Start small with a fixed project or hand over day-to-day operations entirely." },
+    "why":        { "eyebrow": "// why us", "title": "Enterprise experience, freelancer agility.", "text": "Over a decade of running IT and DevOps for large enterprises, now available directly to your team." },
+    "contact":    { "eyebrow": "// let's talk", "title": "Get a free cloud health check.", "text": "Share a little about your environment. You'll get a short report on quick wins for reliability, security, and cost — no obligation." }
+  },
+
+  "stats": [
+    { "value": "24×7", "label": "Monitoring and alert response" },
+    { "value": "3",    "label": "Major clouds managed" },
+    { "value": "IaC",  "label": "Everything as code, versioned" },
+    { "value": "SLA",  "label": "Defined response times" }
+  ],
+
+  "services": [
+    {
+      "title": "Application managed services",
+      "color": "var(--accent)",
+      "icon": "app",
+      "text": "Keep business applications healthy, patched, and performant — with a team that knows your stack.",
+      "points": [
+        "L1–L3 application support and incident handling",
+        "Release management and zero-downtime deployments",
+        "Performance tuning, scaling, and cost right-sizing",
+        "Patching, dependency upgrades, and SSL renewals",
+        "Runbooks, SOPs, and knowledge transfer"
+      ]
+    },
+    {
+      "title": "Cloud infrastructure managed services",
+      "color": "var(--accent2)",
+      "icon": "cloud",
+      "text": "Secure, well-architected infrastructure on Azure, AWS, and GCP — designed, built, and operated as code.",
+      "points": [
+        "Landing zones, networking, and identity setup",
+        "Terraform / Bicep infrastructure as code",
+        "Kubernetes (AKS, EKS, GKE) and containers",
+        "Backup, disaster recovery, and DR drills",
+        "FinOps reviews and security hardening"
+      ]
+    },
+    {
+      "title": "Operations management & DevOps",
+      "color": "var(--ok)",
+      "icon": "pulse",
+      "text": "Automation, monitoring, alerting, and observability that turn firefighting into predictable operations.",
+      "points": [
+        "CI/CD on GitHub Actions, Azure DevOps, GitLab",
+        "Monitoring, alerting, and on-call workflows",
+        "Logs, metrics, and traces — full observability",
+        "SLOs, dashboards, and monthly ops reports",
+        "Pipeline migration and self-hosted runners"
+      ]
+    }
+  ],
+
+  "clouds": [
+    { "name": "Microsoft Azure", "color": "var(--azure)", "subtitle": "Enterprise workloads and hybrid estates",
+      "tags": ["App Service", "AKS", "Azure SQL", "Front Door", "Traffic Manager", "Entra ID", "Monitor", "Sentinel", "Bicep"] },
+    { "name": "Amazon Web Services", "color": "var(--aws)", "subtitle": "Scalable, cloud-native platforms",
+      "tags": ["EC2", "EKS", "ECS", "Lambda", "RDS", "S3", "CloudWatch", "IAM", "CloudFormation"] },
+    { "name": "Google Cloud", "color": "var(--gcp)", "subtitle": "Data, analytics, and serverless apps",
+      "tags": ["Cloud Run", "GKE", "Cloud Build", "BigQuery", "Cloud SQL", "Firebase", "Cloud Monitoring", "IAM"] }
+  ],
+
+  "operations": [
+    { "tag": "automate", "title": "CI/CD pipelines", "text": "Build, test, scan, and deploy on every commit with approvals and rollback built in." },
+    { "tag": "codify",   "title": "Infrastructure as code", "text": "Terraform, Bicep, and Ansible — reviewable, repeatable, and drift-free." },
+    { "tag": "observe",  "title": "Observability", "text": "Prometheus, Grafana, Azure Monitor, CloudWatch, and OpenTelemetry tracing." },
+    { "tag": "alert",    "title": "Smart alerting", "text": "Actionable alerts routed to Teams, Slack, email, or PagerDuty — no noise." },
+    { "tag": "respond",  "title": "Incident management", "text": "Defined severities, runbooks, and root-cause analysis after every incident." },
+    { "tag": "secure",   "title": "DevSecOps", "text": "Branch protection, secret scanning, dependency checks, and pentest remediation." },
+    { "tag": "recover",  "title": "Backup & DR", "text": "Tested recovery plans with regular drills and documented RTO/RPO." },
+    { "tag": "optimise", "title": "Cost governance", "text": "Tagging, budgets, right-sizing, and monthly savings recommendations." }
+  ],
+
+  "process": [
+    { "title": "Assess",  "text": "Review architecture, costs, pipelines, and risks." },
+    { "title": "Plan",    "text": "Agree scope, SLAs, and a prioritised roadmap." },
+    { "title": "Onboard", "text": "Access, monitoring, runbooks, and handover." },
+    { "title": "Operate", "text": "Run, monitor, patch, and respond day to day." },
+    { "title": "Improve", "text": "Monthly reports and continuous optimisation." }
+  ],
+
+  "plans": [
+    { "name": "Project", "for": "Fixed scope, fixed outcome", "featured": false, "cta": "Discuss a project",
+      "points": ["Cloud migration or landing zone", "CI/CD pipeline build or migration", "Monitoring and observability setup", "Documentation and knowledge transfer"] },
+    { "name": "Managed operations", "for": "Monthly retainer with SLAs", "featured": true, "badge": "MOST POPULAR", "cta": "Get a quote",
+      "points": ["24×7 monitoring and alert response", "Patching, backups, and SSL renewals", "Incident handling with RCA", "Monthly health and cost reports", "Dedicated point of contact"] },
+    { "name": "Consulting", "for": "Hourly or block of hours", "featured": false, "cta": "Book a session",
+      "points": ["Architecture and security reviews", "Cost optimisation assessments", "Troubleshooting and escalations", "Team mentoring and best practices"] }
+  ],
+
+  "why": [
+    { "icon": "✓", "title": "Certified expertise", "text": "Microsoft Azure Solutions Architect and Administrator certified, with hands-on AWS and GCP delivery." },
+    { "icon": "⚡", "title": "Minimal disruption", "text": "We build around your existing systems instead of replacing what already works." },
+    { "icon": "◎", "title": "Measurable outcomes", "text": "Uptime, deployment frequency, MTTR, and cloud spend — tracked and reported every month." },
+    { "icon": "⇄", "title": "No lock-in", "text": "Everything lives in your repos and your accounts, fully documented and handed over." }
+  ],
+
+  "contactForm": {
+    "clouds":   ["Azure", "AWS", "GCP", "Multi-cloud", "Not sure yet"],
+    "services": ["Application managed services", "Cloud infrastructure managed services", "Operations management & DevOps", "Free cloud health check", "Something else"]
+  },
+
+  "console": {
+    "title": "ops.dharguntech / live-overview",
+    "kpis": [
+      { "label": "Uptime",       "value": "99.95%", "tone": "ok" },
+      { "label": "Deploys / wk", "value": "42",     "tone": "ac" },
+      { "label": "MTTR",         "value": "18m",    "tone": "pu" }
+    ],
+    "events": [
+      ["ok",   "✓ deploy api@v2.14.1 → prod (azure) succeeded"],
+      ["info", "• autoscale aks-prod: 3 → 5 nodes"],
+      ["warn", "▲ alert: cpu > 85% on ec2 web-02"],
+      ["fix",  "⟳ runbook: restart pool web-02 — resolved in 2m"],
+      ["ok",   "✓ backup completed: cloudsql-orders (gcp)"],
+      ["info", "• ssl cert renewed: *.example.com (90 days)"],
+      ["ok",   "✓ terraform plan: no drift detected"],
+      ["warn", "▲ latency p95 > 400ms on checkout"],
+      ["fix",  "⟳ cache warmed, p95 back to 120ms"],
+      ["ok",   "✓ cloud run deploy web@a7f3c2 succeeded"],
+      ["info", "• cost report: 12% saved this month"],
+      ["ok",   "✓ dr drill passed — failover 4m 30s"]
+    ]
+  }
+}

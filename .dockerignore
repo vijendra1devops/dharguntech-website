@@ -1,0 +1,7 @@
+.git
+.github
+.env
+.env.*
+README.md
+docker-compose.yml
+.DS_Store

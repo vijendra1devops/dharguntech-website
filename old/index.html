@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DhargunTech Consultant | Managed cloud, application, and DevOps services</title>
+<meta name="description" content="DhargunTech Consultant provides application managed services, multi-cloud infrastructure management for Azure, AWS, and GCP, and DevOps operations: automation, monitoring, alerting, and observability.">
+<meta property="og:title" content="DhargunTech Consultant">
+<meta property="og:description" content="Managed applications, multi-cloud infrastructure, and DevOps operations — run reliably, every day.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#020c22; --bg2:#0c1220; --panel:#101828; --line:#1e293b; --line2:#2a3850;
+    --text:#e6ebf5; --muted:#93a1b8; --dim:#64748b;
+    --accent:#22d3ee; --accent2:#a78bfa; --ok:#34d399; --warn:#fbbf24; --crit:#f87171;
+    --azure:#3b9bf5; --aws:#ff9f1c; --gcp:#34a853;
+    --radius:14px; --maxw:1180px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  h1,h2,h3,h4{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.15;letter-spacing:-.02em}
+  a{color:inherit;text-decoration:none}
+  .mono{font-family:"JetBrains Mono",monospace}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+  section{padding:110px 0;position:relative}
+
+  /* background grid + glow */
+  .bg-grid{position:fixed;inset:0;z-index:-2;
+    background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+    background-size:56px 56px;opacity:.35;
+    mask-image:radial-gradient(ellipse at 50% 0%,#000 0%,transparent 70%);-webkit-mask-image:radial-gradient(ellipse at 50% 0%,#000 0%,transparent 70%)}
+  .glow{position:absolute;border-radius:50%;filter:blur(120px);z-index:-1;pointer-events:none}
+
+  /* nav */
+  nav{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+  nav.scrolled{background:rgba(7,11,20,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--line)}
+  .nav-in{display:flex;align-items:center;justify-content:space-between;height:72px}
+  .logo{display:flex;align-items:center;gap:10px;font-family:"Space Grotesk";font-weight:700;font-size:1.15rem}
+  .logo-mark{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;
+    background:linear-gradient(135deg,var(--accent),var(--accent2));color:#071018;font-weight:700}
+  .logo small{display:block;font-family:Inter;font-weight:500;font-size:.68rem;color:var(--muted);letter-spacing:.12em;text-transform:uppercase}
+  .nav-links{display:flex;gap:30px;font-size:.92rem;color:var(--muted)}
+  .nav-links a:hover{color:var(--text)}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:10px;font-weight:600;font-size:.93rem;transition:transform .2s,box-shadow .2s,background .2s;cursor:pointer;border:none;font-family:inherit}
+  .btn-primary{background:linear-gradient(135deg,var(--accent),#6ee7f9);color:#04121a;box-shadow:0 8px 30px -8px rgba(34,211,238,.6)}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 36px -8px rgba(34,211,238,.8)}
+  .btn-ghost{border:1px solid var(--line2);color:var(--text);background:rgba(255,255,255,.02)}
+  .btn-ghost:hover{border-color:var(--accent);background:rgba(34,211,238,.06)}
+  .menu-btn{display:none;background:none;border:1px solid var(--line2);color:var(--text);border-radius:8px;padding:8px 10px;cursor:pointer}
+
+  /* hero */
+  .hero{padding:160px 0 100px;min-height:100vh;display:flex;align-items:center}
+  .hero-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center}
+  .pill{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border:1px solid var(--line2);border-radius:999px;font-size:.8rem;color:var(--muted);background:rgba(255,255,255,.02)}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 0 rgba(52,211,153,.7);animation:pulse 2s infinite}
+  @keyframes pulse{70%{box-shadow:0 0 0 10px rgba(52,211,153,0)}100%{box-shadow:0 0 0 0 rgba(52,211,153,0)}}
+  .hero h1{font-size:clamp(2.4rem,5vw,4rem);margin:22px 0 20px;font-weight:700}
+  .grad{background:linear-gradient(120deg,var(--accent) 0%,var(--accent2) 55%,#f0abfc 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p.lead{font-size:1.12rem;color:var(--muted);max-width:560px}
+  .hero-cta{display:flex;gap:14px;margin-top:34px;flex-wrap:wrap}
+  .cloud-row{display:flex;gap:10px;margin-top:40px;flex-wrap:wrap;align-items:center}
+  .cloud-row span.lbl{font-size:.78rem;color:var(--dim);text-transform:uppercase;letter-spacing:.14em;margin-right:6px}
+  .chip{padding:6px 12px;border-radius:8px;font-size:.82rem;font-weight:600;border:1px solid}
+  .chip.az{color:var(--azure);border-color:rgba(59,155,245,.35);background:rgba(59,155,245,.08)}
+  .chip.aw{color:var(--aws);border-color:rgba(255,159,28,.35);background:rgba(255,159,28,.08)}
+  .chip.gc{color:var(--gcp);border-color:rgba(52,168,83,.35);background:rgba(52,168,83,.08)}
+
+  /* console card */
+  .console{background:linear-gradient(180deg,#0f1729,#0b1120);border:1px solid var(--line2);border-radius:18px;overflow:hidden;
+    box-shadow:0 40px 80px -30px rgba(0,0,0,.8),0 0 0 1px rgba(34,211,238,.05),0 0 80px -20px rgba(167,139,250,.25);transform:perspective(1400px) rotateY(-6deg) rotateX(3deg);transition:transform .6s}
+  .console:hover{transform:perspective(1400px) rotateY(0) rotateX(0)}
+  .console-bar{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line);background:rgba(255,255,255,.02)}
+  .console-bar i{width:11px;height:11px;border-radius:50%;display:block}
+  .console-bar .t{margin-left:10px;font-size:.78rem;color:var(--dim)}
+  .console-body{padding:18px}
+  .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+  .kpi{background:rgba(255,255,255,.025);border:1px solid var(--line);border-radius:10px;padding:12px}
+  .kpi .k{font-size:.68rem;color:var(--dim);text-transform:uppercase;letter-spacing:.1em}
+  .kpi .v{font-family:"Space Grotesk";font-size:1.45rem;font-weight:600;margin-top:2px}
+  .kpi .v.ok{color:var(--ok)} .kpi .v.ac{color:var(--accent)} .kpi .v.pu{color:var(--accent2)}
+  .chart{height:96px;background:rgba(255,255,255,.02);border:1px solid var(--line);border-radius:10px;padding:10px;margin-bottom:14px;position:relative}
+  .chart svg{width:100%;height:100%}
+  .chart .lab{position:absolute;top:8px;left:12px;font-size:.68rem;color:var(--dim)}
+  .log{font-family:"JetBrains Mono",monospace;font-size:.74rem;background:#060a13;border:1px solid var(--line);border-radius:10px;padding:12px;height:132px;overflow:hidden;color:#a9b6cc}
+  .log div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;animation:fadein .4s ease}
+  @keyframes fadein{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+  .lv-ok{color:var(--ok)} .lv-info{color:var(--accent)} .lv-warn{color:var(--warn)} .lv-fix{color:var(--accent2)}
+
+  /* trust strip */
+  .strip{padding:40px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:rgba(255,255,255,.012)}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;text-align:center}
+  .stat .n{font-family:"Space Grotesk";font-size:2.2rem;font-weight:700}
+  .stat .d{color:var(--muted);font-size:.88rem}
+
+  /* section heads */
+  .eyebrow{font-family:"JetBrains Mono";font-size:.8rem;color:var(--accent);letter-spacing:.08em}
+  .sec-head{max-width:720px;margin-bottom:56px}
+  .sec-head h2{font-size:clamp(1.9rem,3.6vw,2.8rem);margin:12px 0 14px}
+  .sec-head p{color:var(--muted);font-size:1.05rem}
+  .center{text-align:center;margin-left:auto;margin-right:auto}
+
+  /* services */
+  .services{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .card{position:relative;background:linear-gradient(180deg,var(--panel),var(--bg2));border:1px solid var(--line);border-radius:var(--radius);padding:32px 28px;transition:transform .3s,border-color .3s;overflow:hidden}
+  .card::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:linear-gradient(135deg,transparent 40%,var(--c,var(--accent)));
+    -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .3s}
+  .card:hover{transform:translateY(-6px)}
+  .card:hover::before{opacity:1}
+  .ico{width:52px;height:52px;border-radius:12px;display:grid;place-items:center;margin-bottom:22px;background:color-mix(in srgb,var(--c) 14%,transparent);color:var(--c);border:1px solid color-mix(in srgb,var(--c) 30%,transparent)}
+  .ico svg{width:26px;height:26px}
+  .card h3{font-size:1.35rem;margin-bottom:10px}
+  .card p{color:var(--muted);font-size:.95rem;margin-bottom:20px}
+  .card ul{list-style:none;display:grid;gap:9px}
+  .card li{font-size:.9rem;display:flex;gap:10px;align-items:flex-start;color:#c8d2e3}
+  .card li::before{content:"";flex:0 0 6px;height:6px;margin-top:9px;border-radius:2px;background:var(--c)}
+
+  /* clouds */
+  .clouds{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .cloud{border:1px solid var(--line);border-radius:var(--radius);padding:28px;background:var(--panel);position:relative;overflow:hidden}
+  .cloud .bar{position:absolute;top:0;left:0;right:0;height:3px;background:var(--c)}
+  .cloud h3{font-size:1.25rem;margin-bottom:4px;display:flex;align-items:center;gap:10px}
+  .cloud .sub{color:var(--dim);font-size:.82rem;margin-bottom:18px}
+  .tags{display:flex;flex-wrap:wrap;gap:8px}
+  .tag{font-family:"JetBrains Mono";font-size:.74rem;padding:5px 10px;border-radius:6px;background:rgba(255,255,255,.035);border:1px solid var(--line);color:#c3cde0}
+
+  /* ops capabilities */
+  .ops{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .op{border:1px solid var(--line);border-radius:12px;padding:22px;background:rgba(255,255,255,.015);transition:border-color .3s,background .3s}
+  .op:hover{border-color:var(--line2);background:rgba(34,211,238,.035)}
+  .op .num{font-family:"JetBrains Mono";font-size:.75rem;color:var(--accent2)}
+  .op h4{font-size:1.05rem;margin:8px 0 6px}
+  .op p{color:var(--muted);font-size:.86rem}
+
+  /* process */
+  .steps{display:grid;grid-template-columns:repeat(5,1fr);gap:0;position:relative}
+  .steps::before{content:"";position:absolute;top:27px;left:10%;right:10%;height:2px;background:linear-gradient(90deg,var(--accent),var(--accent2));opacity:.4}
+  .step{text-align:center;padding:0 12px;position:relative}
+  .step .c{width:56px;height:56px;border-radius:50%;margin:0 auto 18px;display:grid;place-items:center;background:var(--bg);border:2px solid var(--accent);font-family:"Space Grotesk";font-weight:700;color:var(--accent);position:relative;z-index:1}
+  .step h4{font-size:1.02rem;margin-bottom:6px}
+  .step p{font-size:.85rem;color:var(--muted)}
+
+  /* plans */
+  .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:stretch}
+  .plan{border:1px solid var(--line);border-radius:var(--radius);padding:32px 28px;background:var(--panel);display:flex;flex-direction:column}
+  .plan.feat{border-color:rgba(34,211,238,.5);background:linear-gradient(180deg,rgba(34,211,238,.07),var(--panel) 40%);position:relative}
+  .plan.feat .badge{position:absolute;top:-12px;left:28px;background:var(--accent);color:#04121a;font-size:.72rem;font-weight:700;padding:4px 10px;border-radius:6px;letter-spacing:.06em}
+  .plan h3{font-size:1.3rem}
+  .plan .for{color:var(--dim);font-size:.85rem;margin:4px 0 20px}
+  .plan ul{list-style:none;display:grid;gap:10px;margin-bottom:28px;flex:1}
+  .plan li{font-size:.9rem;color:#c8d2e3;padding-left:24px;position:relative}
+  .plan li::before{content:"✓";position:absolute;left:0;color:var(--ok);font-weight:700}
+
+  /* why */
+  .why{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+  .why-list{display:grid;gap:18px}
+  .why-item{display:flex;gap:16px;padding:20px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.015)}
+  .why-item .i{flex:0 0 40px;height:40px;border-radius:10px;display:grid;place-items:center;background:rgba(167,139,250,.12);color:var(--accent2);font-weight:700;font-family:"Space Grotesk"}
+  .why-item h4{font-size:1.02rem;margin-bottom:3px}
+  .why-item p{font-size:.88rem;color:var(--muted)}
+  .code-card{background:#060a13;border:1px solid var(--line2);border-radius:14px;padding:22px;font-family:"JetBrains Mono";font-size:.82rem;line-height:1.8;color:#a9b6cc;overflow-x:auto}
+  .code-card .k{color:var(--accent2)} .code-card .s{color:var(--ok)} .code-card .c{color:var(--dim)} .code-card .n{color:var(--warn)}
+
+  /* contact */
+  .contact{display:grid;grid-template-columns:1fr 1.1fr;gap:48px;background:linear-gradient(135deg,rgba(34,211,238,.06),rgba(167,139,250,.06));border:1px solid var(--line2);border-radius:22px;padding:56px}
+  .contact h2{font-size:clamp(1.8rem,3.2vw,2.5rem);margin:12px 0 14px}
+  .contact p{color:var(--muted)}
+  .cinfo{margin-top:28px;display:grid;gap:14px}
+  .cinfo a,.cinfo div{display:flex;gap:12px;align-items:center;color:#c8d2e3;font-size:.95rem}
+  .cinfo svg{width:20px;height:20px;color:var(--accent);flex:0 0 20px}
+  form{display:grid;gap:14px}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  label{font-size:.8rem;color:var(--muted);display:block;margin-bottom:6px}
+  input,select,textarea{width:100%;background:rgba(7,11,20,.7);border:1px solid var(--line2);border-radius:10px;padding:12px 14px;color:var(--text);font-family:inherit;font-size:.93rem;transition:border-color .2s}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent)}
+  textarea{min-height:110px;resize:vertical}
+  .form-note{font-size:.78rem;color:var(--dim)}
+
+  footer{border-top:1px solid var(--line);padding:36px 0;margin-top:40px}
+  .foot{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;color:var(--dim);font-size:.85rem}
+
+  /* reveal */
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  @media (max-width:980px){
+    .hero-grid,.why,.contact{grid-template-columns:1fr}
+    .services,.clouds,.plans{grid-template-columns:1fr}
+    .ops{grid-template-columns:1fr 1fr}
+    .steps{grid-template-columns:1fr;gap:26px}
+    .steps::before{display:none}
+    .stats{grid-template-columns:1fr 1fr}
+    .console{transform:none}
+    .contact{padding:32px}
+    .nav-links{display:none;position:absolute;top:72px;left:0;right:0;flex-direction:column;gap:0;background:rgba(7,11,20,.97);border-bottom:1px solid var(--line)}
+    .nav-links.open{display:flex}
+    .nav-links a{padding:16px 24px;border-top:1px solid var(--line)}
+    .menu-btn{display:block}
+    .nav-cta{display:none}
+  }
+  @media (max-width:560px){.ops,.row2,.kpis{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}section{padding:80px 0}}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="bg-grid"></div>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="wrap nav-in">
+    <a href="#top" class="logo" aria-label="DhargunTech Consultant home">
+      <span class="logo-mark">D</span>
+      <span>DhargunTech<small>Consultant</small></span>
+    </a>
+    <div class="nav-links" id="navLinks">
+      <a href="#services">Services</a>
+      <a href="#clouds">Clouds</a>
+      <a href="#operations">Operations</a>
+      <a href="#engagement">Engagement</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <a href="#contact" class="btn btn-primary nav-cta">Book a free assessment</a>
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero" id="top">
+  <div class="glow" style="width:520px;height:520px;background:rgba(34,211,238,.18);top:-120px;left:-160px"></div>
+  <div class="glow" style="width:480px;height:480px;background:rgba(167,139,250,.16);top:120px;right:-160px"></div>
+  <div class="wrap hero-grid">
+    <div class="reveal">
+      <span class="pill"><span class="dot"></span>Accepting new managed-service clients</span>
+      <h1>Your cloud, apps, and pipelines — <span class="grad">run reliably, every day.</span></h1>
+      <p class="lead">DhargunTech Consultant manages your applications, multi-cloud infrastructure, and DevOps operations, so your team ships features instead of fighting incidents.</p>
+      <div class="hero-cta">
+        <a href="#contact" class="btn btn-primary">Get a free cloud health check →</a>
+        <a href="#services" class="btn btn-ghost">Explore services</a>
+      </div>
+      <div class="cloud-row">
+        <span class="lbl">Certified across</span>
+        <span class="chip az">Microsoft Azure</span>
+        <span class="chip aw">Amazon Web Services</span>
+        <span class="chip gc">Google Cloud</span>
+      </div>
+    </div>
+
+    <div class="console reveal" aria-hidden="true">
+      <div class="console-bar">
+        <i style="background:#f87171"></i><i style="background:#fbbf24"></i><i style="background:#34d399"></i>
+        <span class="t mono">ops.dharguntech / live-overview</span>
+      </div>
+      <div class="console-body">
+        <div class="kpis">
+          <div class="kpi"><div class="k">Uptime</div><div class="v ok" id="kUp">99.95%</div></div>
+          <div class="kpi"><div class="k">Deploys / wk</div><div class="v ac" id="kDep">42</div></div>
+          <div class="kpi"><div class="k">MTTR</div><div class="v pu" id="kMttr">18m</div></div>
+        </div>
+        <div class="chart">
+          <span class="lab mono">p95 latency · ms</span>
+          <svg viewBox="0 0 300 80" preserveAspectRatio="none">
+            <defs><linearGradient id="ga" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#22d3ee" stop-opacity=".35"/><stop offset="1" stop-color="#22d3ee" stop-opacity="0"/></linearGradient></defs>
+            <path id="area" fill="url(#ga)"/>
+            <path id="line" fill="none" stroke="#22d3ee" stroke-width="2"/>
+          </svg>
+        </div>
+        <div class="log" id="log"></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- STRIP -->
+<div class="strip">
+  <div class="wrap stats">
+    <div class="stat reveal"><div class="n grad">24×7</div><div class="d">Monitoring and alert response</div></div>
+    <div class="stat reveal"><div class="n grad">3</div><div class="d">Major clouds managed</div></div>
+    <div class="stat reveal"><div class="n grad">IaC</div><div class="d">Everything as code, versioned</div></div>
+    <div class="stat reveal"><div class="n grad">SLA</div><div class="d">Defined response times</div></div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">// what we run for you</span>
+      <h2>Three managed services. One accountable partner.</h2>
+      <p>Pick one or combine all three. Each engagement starts with an assessment and ends with clear reports on what improved.</p>
+    </div>
+    <div class="services">
+      <div class="card reveal" style="--c:var(--accent)">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M7 9l3 3-3 3M13 15h4"/></svg></div>
+        <h3>Application managed services</h3>
+        <p>Keep business applications healthy, patched, and performant — with a team that knows your stack.</p>
+        <ul>
+          <li>L1–L3 application support and incident handling</li>
+          <li>Release management and zero-downtime deployments</li>
+          <li>Performance tuning, scaling, and cost right-sizing</li>
+          <li>Patching, dependency upgrades, and SSL renewals</li>
+          <li>Runbooks, SOPs, and knowledge transfer</li>
+        </ul>
+      </div>
+      <div class="card reveal" style="--c:var(--accent2)">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 18a4.5 4.5 0 01-.5-8.97A6 6 0 0118 8.5a4 4 0 01-.5 9.5H7z"/></svg></div>
+        <h3>Cloud infrastructure managed services</h3>
+        <p>Secure, well-architected infrastructure on Azure, AWS, and GCP — designed, built, and operated as code.</p>
+        <ul>
+          <li>Landing zones, networking, and identity setup</li>
+          <li>Terraform / Bicep infrastructure as code</li>
+          <li>Kubernetes (AKS, EKS, GKE) and containers</li>
+          <li>Backup, disaster recovery, and DR drills</li>
+          <li>FinOps reviews and security hardening</li>
+        </ul>
+      </div>
+      <div class="card reveal" style="--c:var(--ok)">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></div>
+        <h3>Operations management &amp; DevOps</h3>
+        <p>Automation, monitoring, alerting, and observability that turn firefighting into predictable operations.</p>
+        <ul>
+          <li>CI/CD on GitHub Actions, Azure DevOps, GitLab</li>
+          <li>Monitoring, alerting, and on-call workflows</li>
+          <li>Logs, metrics, and traces — full observability</li>
+          <li>SLOs, dashboards, and monthly ops reports</li>
+          <li>Pipeline migration and self-hosted runners</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CLOUDS -->
+<section id="clouds" style="padding-top:40px">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">// multi-cloud, no lock-in</span>
+      <h2>Fluent in every major cloud.</h2>
+      <p>We work with the native services of each provider and keep the operating model consistent across them.</p>
+    </div>
+    <div class="clouds">
+      <div class="cloud reveal" style="--c:var(--azure)">
+        <div class="bar"></div>
+        <h3><span style="color:var(--azure)">◆</span> Microsoft Azure</h3>
+        <div class="sub">Enterprise workloads and hybrid estates</div>
+        <div class="tags">
+          <span class="tag">App Service</span><span class="tag">AKS</span><span class="tag">Azure SQL</span><span class="tag">Front Door</span>
+          <span class="tag">Traffic Manager</span><span class="tag">Entra ID</span><span class="tag">Monitor</span><span class="tag">Sentinel</span><span class="tag">Bicep</span>
+        </div>
+      </div>
+      <div class="cloud reveal" style="--c:var(--aws)">
+        <div class="bar"></div>
+        <h3><span style="color:var(--aws)">◆</span> Amazon Web Services</h3>
+        <div class="sub">Scalable, cloud-native platforms</div>
+        <div class="tags">
+          <span class="tag">EC2</span><span class="tag">EKS</span><span class="tag">ECS</span><span class="tag">Lambda</span>
+          <span class="tag">RDS</span><span class="tag">S3</span><span class="tag">CloudWatch</span><span class="tag">IAM</span><span class="tag">CloudFormation</span>
+        </div>
+      </div>
+      <div class="cloud reveal" style="--c:var(--gcp)">
+        <div class="bar"></div>
+        <h3><span style="color:var(--gcp)">◆</span> Google Cloud</h3>
+        <div class="sub">Data, analytics, and serverless apps</div>
+        <div class="tags">
+          <span class="tag">Cloud Run</span><span class="tag">GKE</span><span class="tag">Cloud Build</span><span class="tag">BigQuery</span>
+          <span class="tag">Cloud SQL</span><span class="tag">Firebase</span><span class="tag">Cloud Monitoring</span><span class="tag">IAM</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OPERATIONS -->
+<section id="operations">
+  <div class="glow" style="width:500px;height:500px;background:rgba(52,211,153,.1);top:10%;left:30%"></div>
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">// operations &amp; observability</span>
+      <h2>Know before your users do.</h2>
+      <p>A complete operations layer — automate the routine, see everything, and respond fast when something breaks.</p>
+    </div>
+    <div class="ops">
+      <div class="op reveal"><div class="num">01 / automate</div><h4>CI/CD pipelines</h4><p>Build, test, scan, and deploy on every commit with approvals and rollback built in.</p></div>
+      <div class="op reveal"><div class="num">02 / codify</div><h4>Infrastructure as code</h4><p>Terraform, Bicep, and Ansible — reviewable, repeatable, and drift-free.</p></div>
+      <div class="op reveal"><div class="num">03 / observe</div><h4>Observability</h4><p>Prometheus, Grafana, Azure Monitor, CloudWatch, and OpenTelemetry tracing.</p></div>
+      <div class="op reveal"><div class="num">04 / alert</div><h4>Smart alerting</h4><p>Actionable alerts routed to Teams, Slack, email, or PagerDuty — no noise.</p></div>
+      <div class="op reveal"><div class="num">05 / respond</div><h4>Incident management</h4><p>Defined severities, runbooks, and root-cause analysis after every incident.</p></div>
+      <div class="op reveal"><div class="num">06 / secure</div><h4>DevSecOps</h4><p>Branch protection, secret scanning, dependency checks, and pentest remediation.</p></div>
+      <div class="op reveal"><div class="num">07 / recover</div><h4>Backup &amp; DR</h4><p>Tested recovery plans with regular drills and documented RTO/RPO.</p></div>
+      <div class="op reveal"><div class="num">08 / optimise</div><h4>Cost governance</h4><p>Tagging, budgets, right-sizing, and monthly savings recommendations.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section style="padding-top:40px">
+  <div class="wrap">
+    <div class="sec-head center reveal" style="text-align:center">
+      <span class="eyebrow">// how we work</span>
+      <h2>From assessment to steady state in weeks.</h2>
+    </div>
+    <div class="steps">
+      <div class="step reveal"><div class="c">1</div><h4>Assess</h4><p>Review architecture, costs, pipelines, and risks.</p></div>
+      <div class="step reveal"><div class="c">2</div><h4>Plan</h4><p>Agree scope, SLAs, and a prioritised roadmap.</p></div>
+      <div class="step reveal"><div class="c">3</div><h4>Onboard</h4><p>Access, monitoring, runbooks, and handover.</p></div>
+      <div class="step reveal"><div class="c">4</div><h4>Operate</h4><p>Run, monitor, patch, and respond day to day.</p></div>
+      <div class="step reveal"><div class="c">5</div><h4>Improve</h4><p>Monthly reports and continuous optimisation.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ENGAGEMENT -->
+<section id="engagement">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">// engagement models</span>
+      <h2>Flexible ways to work together.</h2>
+      <p>Start small with a fixed project or hand over day-to-day operations entirely.</p>
+    </div>
+    <div class="plans">
+      <div class="plan reveal">
+        <h3>Project</h3>
+        <div class="for">Fixed scope, fixed outcome</div>
+        <ul>
+          <li>Cloud migration or landing zone</li>
+          <li>CI/CD pipeline build or migration</li>
+          <li>Monitoring and observability setup</li>
+          <li>Documentation and knowledge transfer</li>
+        </ul>
+        <a href="#contact" class="btn btn-ghost">Discuss a project</a>
+      </div>
+      <div class="plan feat reveal">
+        <span class="badge">MOST POPULAR</span>
+        <h3>Managed operations</h3>
+        <div class="for">Monthly retainer with SLAs</div>
+        <ul>
+          <li>24×7 monitoring and alert response</li>
+          <li>Patching, backups, and SSL renewals</li>
+          <li>Incident handling with RCA</li>
+          <li>Monthly health and cost reports</li>
+          <li>Dedicated point of contact</li>
+        </ul>
+        <a href="#contact" class="btn btn-primary">Get a quote</a>
+      </div>
+      <div class="plan reveal">
+        <h3>Consulting</h3>
+        <div class="for">Hourly or block of hours</div>
+        <ul>
+          <li>Architecture and security reviews</li>
+          <li>Cost optimisation assessments</li>
+          <li>Troubleshooting and escalations</li>
+          <li>Team mentoring and best practices</li>
+        </ul>
+        <a href="#contact" class="btn btn-ghost">Book a session</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY -->
+<section style="padding-top:40px">
+  <div class="wrap why">
+    <div>
+      <div class="sec-head reveal" style="margin-bottom:32px">
+        <span class="eyebrow">// why dharguntech</span>
+        <h2>Enterprise experience, freelancer agility.</h2>
+        <p>Over a decade of running IT and DevOps for large enterprises, now available directly to your team.</p>
+      </div>
+      <div class="why-list">
+        <div class="why-item reveal"><div class="i">✓</div><div><h4>Certified expertise</h4><p>Microsoft Azure Solutions Architect and Administrator certified, with hands-on AWS and GCP delivery.</p></div></div>
+        <div class="why-item reveal"><div class="i">⚡</div><div><h4>Minimal disruption</h4><p>We build around your existing systems instead of replacing what already works.</p></div></div>
+        <div class="why-item reveal"><div class="i">◎</div><div><h4>Measurable outcomes</h4><p>Uptime, deployment frequency, MTTR, and cloud spend — tracked and reported every month.</p></div></div>
+        <div class="why-item reveal"><div class="i">⇄</div><div><h4>No lock-in</h4><p>Everything lives in your repos and your accounts, fully documented and handed over.</p></div></div>
+      </div>
+    </div>
+    <div class="code-card reveal" aria-hidden="true">
+<span class="c"># .github/workflows/deploy.yml — how we ship</span>
+<span class="k">name</span>: build-and-deploy
+<span class="k">on</span>:
+  <span class="k">push</span>: { <span class="k">branches</span>: [<span class="s">main</span>] }
+<span class="k">jobs</span>:
+  <span class="k">deploy</span>:
+    <span class="k">runs-on</span>: <span class="s">ubuntu-latest</span>
+    <span class="k">environment</span>: <span class="s">production</span>  <span class="c"># approval gate</span>
+    <span class="k">steps</span>:
+      - <span class="k">uses</span>: <span class="s">actions/checkout@v4</span>
+      - <span class="k">name</span>: <span class="s">Security scan</span>
+      - <span class="k">name</span>: <span class="s">Build &amp; test</span>
+      - <span class="k">name</span>: <span class="s">Deploy (blue/green)</span>
+      - <span class="k">name</span>: <span class="s">Smoke test → auto-rollback</span>
+<span class="c"># result:</span> <span class="n">✓ deployed in 4m 12s, 0 downtime</span>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="wrap">
+    <div class="contact reveal">
+      <div>
+        <span class="eyebrow">// let's talk</span>
+        <h2>Get a free cloud health check.</h2>
+        <p>Share a little about your environment. You'll get a short report on quick wins for reliability, security, and cost — no obligation.</p>
+        <div class="cinfo">
+          <!-- TODO: replace placeholders with your real contact details -->
+          <a href="mailto:vijendra.devops@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>vijendra.devops@gmail.com</a>
+          <a href="https://wa.me/917665280029" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg>+91 7665280029 (WhatsApp)</a>
+          <a href="https://www.linkedin.com/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 014 0v4M12 10v7"/></svg>LinkedIn profile</a>
+          <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-6.5-7-12a7 7 0 0114 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>Jaipur, India · Serving clients worldwide</div>
+        </div>
+      </div>
+      <form id="contactForm">
+        <div class="row2">
+          <div><label for="name">Name</label><input id="name" name="name" required placeholder="Your name"></div>
+          <div><label for="email">Work email</label><input id="email" name="email" type="email" required placeholder="you@company.com"></div>
+        </div>
+        <div class="row2">
+          <div><label for="company">Company</label><input id="company" name="company" placeholder="Company name"></div>
+          <div><label for="cloud">Primary cloud</label>
+            <select id="cloud" name="cloud"><option>Azure</option><option>AWS</option><option>GCP</option><option>Multi-cloud</option><option>Not sure yet</option></select>
+          </div>
+        </div>
+        <div><label for="service">Service needed</label>
+          <select id="service" name="service">
+            <option>Application managed services</option>
+            <option>Cloud infrastructure managed services</option>
+            <option>Operations management &amp; DevOps</option>
+            <option>Free cloud health check</option>
+            <option>Something else</option>
+          </select>
+        </div>
+        <div><label for="msg">Tell us about your environment</label><textarea id="msg" name="msg" placeholder="Apps, team size, current challenges…"></textarea></div>
+        <button class="btn btn-primary" type="submit" style="justify-content:center">Send enquiry →</button>
+        <span class="form-note">Opens your email client with the details pre-filled. We reply within one business day.</span>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <a href="#top" class="logo"><span class="logo-mark">D</span><span>DhargunTech<small>Consultant</small></span></a>
+    <span>Application · Cloud infrastructure · DevOps operations</span>
+    <span>© <span id="yr"></span> DhargunTech Consultant</span>
+  </div>
+</footer>
+
+<script>
+  // CONFIG: where contact-form enquiries go
+  const CONTACT_EMAIL = "vijendra.devops@gmai.com";
+
+  document.getElementById("yr").textContent = new Date().getFullYear();
+
+  // nav background on scroll + mobile menu
+  const nav = document.getElementById("nav");
+  addEventListener("scroll", () => nav.classList.toggle("scrolled", scrollY > 20));
+  const links = document.getElementById("navLinks");
+  document.getElementById("menuBtn").onclick = () => links.classList.toggle("open");
+  links.querySelectorAll("a").forEach(a => a.onclick = () => links.classList.remove("open"));
+
+  // reveal on scroll
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .12 });
+  document.querySelectorAll(".reveal").forEach((el, i) => { el.style.transitionDelay = (i % 4) * 70 + "ms"; io.observe(el); });
+
+  // live latency chart
+  const pts = Array.from({ length: 30 }, () => 40 + Math.random() * 20);
+  const line = document.getElementById("line"), area = document.getElementById("area");
+  function draw() {
+    const step = 300 / (pts.length - 1);
+    const d = pts.map((v, i) => (i ? "L" : "M") + (i * step).toFixed(1) + " " + (80 - v).toFixed(1)).join(" ");
+    line.setAttribute("d", d);
+    area.setAttribute("d", d + " L300 80 L0 80 Z");
+  }
+  draw();
+  setInterval(() => { pts.shift(); let v = pts[pts.length - 1] + (Math.random() - .5) * 14; pts.push(Math.max(20, Math.min(70, v))); draw(); }, 900);
+
+  // live ops log
+  const events = [
+    ["ok", "✓ deploy api@v2.14.1 → prod (azure) succeeded"],
+    ["info", "• autoscale aks-prod: 3 → 5 nodes"],
+    ["warn", "▲ alert: cpu > 85% on ec2 web-02"],
+    ["fix", "⟳ runbook: restart pool web-02 — resolved in 2m"],
+    ["ok", "✓ backup completed: cloudsql-orders (gcp)"],
+    ["info", "• ssl cert renewed: *.example.com (90 days)"],
+    ["ok", "✓ terraform plan: no drift detected"],
+    ["warn", "▲ latency p95 > 400ms on checkout"],
+    ["fix", "⟳ cache warmed, p95 back to 120ms"],
+    ["ok", "✓ cloud run deploy web@a7f3c2 succeeded"],
+    ["info", "• cost report: 12% saved this month"],
+    ["ok", "✓ dr drill passed — failover 4m 30s"]
+  ];
+  const log = document.getElementById("log"); let ei = 0;
+  function push() {
+    const [lv, msg] = events[ei++ % events.length];
+    const t = new Date().toTimeString().slice(0, 8);
+    const div = document.createElement("div");
+    div.innerHTML = `<span style="color:#475569">${t}</span> <span class="lv-${lv}">${msg}</span>`;
+    log.appendChild(div);
+    while (log.children.length > 7) log.removeChild(log.firstChild);
+  }
+  for (let i = 0; i < 5; i++) push();
+  setInterval(push, 1800);
+
+  // contact form → mailto
+  document.getElementById("contactForm").addEventListener("submit", e => {
+    e.preventDefault();
+    const f = new FormData(e.target);
+    const subject = `Enquiry: ${f.get("service")} — ${f.get("company") || f.get("name")}`;
+    const body = `Name: ${f.get("name")}\nEmail: ${f.get("email")}\nCompany: ${f.get("company")}\nPrimary cloud: ${f.get("cloud")}\nService: ${f.get("service")}\n\n${f.get("msg")}`;
+    location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  });
+</script>
+</body>
+</html>

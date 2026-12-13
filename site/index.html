@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DhargunTech Consultant | Managed cloud, application, and DevOps services</title>
+<meta name="description" content="Application managed services, multi-cloud infrastructure management for Azure, AWS, and GCP, and DevOps operations: automation, monitoring, alerting, and observability.">
+<meta property="og:title" content="DhargunTech Consultant">
+<meta property="og:description" content="Managed applications, multi-cloud infrastructure, and DevOps operations.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/styles.css">
+
+<!-- Runtime settings (brand, contact, colours). Generated from environment variables in Docker. -->
+<script src="config.js"></script>
+<script src="assets/js/main.js" defer></script>
+</head>
+<body>
+<div class="bg-grid"></div>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="wrap nav-in">
+    <a href="#top" class="logo">
+      <span class="logo-mark" data-cfg="LOGO_LETTER">D</span>
+      <span><span data-cfg="SITE_NAME">DhargunTech</span><small data-cfg="SITE_SUFFIX">Consultant</small></span>
+    </a>
+    <div class="nav-links" id="navLinks">
+      <a href="#services">Services</a>
+      <a href="#clouds">Clouds</a>
+      <a href="#operations">Operations</a>
+      <a href="#engagement">Engagement</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <a href="#contact" class="btn btn-primary nav-cta" data-cfg="NAV_CTA_TEXT">Book a free assessment</a>
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero" id="top">
+  <div class="glow" style="width:520px;height:520px;background:rgba(34,211,238,.18);top:-120px;left:-160px"></div>
+  <div class="glow" style="width:480px;height:480px;background:rgba(167,139,250,.16);top:120px;right:-160px"></div>
+  <div class="wrap hero-grid">
+    <div class="reveal">
+      <span class="pill" id="availability"><span class="dot"></span><span data-cfg="AVAILABILITY_TEXT"></span></span>
+      <h1><span data-cfg="HERO_TITLE"></span> <span class="grad" data-cfg="HERO_HIGHLIGHT"></span></h1>
+      <p class="lead" data-cfg="HERO_SUBTITLE"></p>
+      <div class="hero-cta">
+        <a href="#contact" class="btn btn-primary" data-cfg="HERO_CTA_TEXT"></a>
+        <a href="#services" class="btn btn-ghost">Explore services</a>
+      </div>
+      <div class="cloud-row">
+        <span class="lbl">Certified across</span>
+        <span class="chip az">Microsoft Azure</span>
+        <span class="chip aw">Amazon Web Services</span>
+        <span class="chip gc">Google Cloud</span>
+      </div>
+    </div>
+
+    <div class="console reveal" id="console" aria-hidden="true">
+      <div class="console-bar">
+        <i style="background:#f87171"></i><i style="background:#fbbf24"></i><i style="background:#34d399"></i>
+        <span class="t mono" id="consoleTitle"></span>
+      </div>
+      <div class="console-body">
+        <div class="kpis" id="consoleKpis"></div>
+        <div class="chart">
+          <span class="lab mono">p95 latency · ms</span>
+          <svg viewBox="0 0 300 80" preserveAspectRatio="none">
+            <defs><linearGradient id="ga" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#22d3ee" stop-opacity=".35"/><stop offset="1" stop-color="#22d3ee" stop-opacity="0"/></linearGradient></defs>
+            <path id="area" fill="url(#ga)"/>
+            <path id="line" fill="none" stroke="#22d3ee" stroke-width="2"/>
+          </svg>
+        </div>
+        <div class="log" id="log"></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- STATS -->
+<div class="strip"><div class="wrap stats" id="stats"></div></div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="wrap">
+    <div class="sec-head reveal" data-section="services"></div>
+    <div class="services" id="servicesList"></div>
+  </div>
+</section>
+
+<!-- CLOUDS -->
+<section id="clouds" style="padding-top:40px">
+  <div class="wrap">
+    <div class="sec-head reveal" data-section="clouds"></div>
+    <div class="clouds" id="cloudsList"></div>
+  </div>
+</section>
+
+<!-- OPERATIONS -->
+<section id="operations">
+  <div class="glow" style="width:500px;height:500px;background:rgba(52,211,153,.1);top:10%;left:30%"></div>
+  <div class="wrap">
+    <div class="sec-head reveal" data-section="operations"></div>
+    <div class="ops" id="opsList"></div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section style="padding-top:40px">
+  <div class="wrap">
+    <div class="sec-head center reveal" style="text-align:center" data-section="process"></div>
+    <div class="steps" id="stepsList"></div>
+  </div>
+</section>
+
+<!-- ENGAGEMENT -->
+<section id="engagement">
+  <div class="wrap">
+    <div class="sec-head reveal" data-section="engagement"></div>
+    <div class="plans" id="plansList"></div>
+  </div>
+</section>
+
+<!-- WHY -->
+<section style="padding-top:40px">
+  <div class="wrap why">
+    <div>
+      <div class="sec-head reveal" style="margin-bottom:32px" data-section="why"></div>
+      <div class="why-list" id="whyList"></div>
+    </div>
+    <div class="code-card reveal" aria-hidden="true">
+<span class="c"># .github/workflows/deploy.yml — how we ship</span>
+<span class="k">name</span>: build-and-deploy
+<span class="k">on</span>:
+  <span class="k">push</span>: { <span class="k">branches</span>: [<span class="s">main</span>] }
+<span class="k">jobs</span>:
+  <span class="k">deploy</span>:
+    <span class="k">runs-on</span>: <span class="s">ubuntu-latest</span>
+    <span class="k">environment</span>: <span class="s">production</span>  <span class="c"># approval gate</span>
+    <span class="k">steps</span>:
+      - <span class="k">uses</span>: <span class="s">actions/checkout@v4</span>
+      - <span class="k">name</span>: <span class="s">Security scan</span>
+      - <span class="k">name</span>: <span class="s">Build &amp; test</span>
+      - <span class="k">name</span>: <span class="s">Deploy (blue/green)</span>
+      - <span class="k">name</span>: <span class="s">Smoke test → auto-rollback</span>
+<span class="c"># result:</span> <span class="n">✓ deployed in 4m 12s, 0 downtime</span>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="wrap">
+    <div class="contact reveal">
+      <div>
+        <div data-section="contact"></div>
+        <div class="cinfo">
+          <a id="ciEmail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span></span></a>
+          <a id="ciPhone" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg><span></span></a>
+          <a id="ciLinkedin" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 014 0v4M12 10v7"/></svg><span>LinkedIn profile</span></a>
+          <div id="ciLocation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-6.5-7-12a7 7 0 0114 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg><span></span></div>
+        </div>
+      </div>
+      <form id="contactForm">
+        <div class="row2">
+          <div><label for="name">Name</label><input id="name" name="name" required placeholder="Your name"></div>
+          <div><label for="email">Work email</label><input id="email" name="email" type="email" required placeholder="you@company.com"></div>
+        </div>
+        <div class="row2">
+          <div><label for="company">Company</label><input id="company" name="company" placeholder="Company name"></div>
+          <div><label for="cloud">Primary cloud</label><select id="cloud" name="cloud"></select></div>
+        </div>
+        <div><label for="service">Service needed</label><select id="service" name="service"></select></div>
+        <div><label for="msg">Tell us about your environment</label><textarea id="msg" name="msg" placeholder="Apps, team size, current challenges…"></textarea></div>
+        <button class="btn btn-primary" type="submit" style="justify-content:center">Send enquiry →</button>
+        <span class="form-note">Opens your email client with the details pre-filled. We reply within one business day.</span>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <a href="#top" class="logo"><span class="logo-mark" data-cfg="LOGO_LETTER">D</span><span><span data-cfg="SITE_NAME">DhargunTech</span><small data-cfg="SITE_SUFFIX">Consultant</small></span></a>
+    <span data-cfg="FOOTER_TAGLINE"></span>
+    <span>© <span id="yr"></span> <span data-cfg="SITE_NAME">DhargunTech</span> <span data-cfg="SITE_SUFFIX">Consultant</span></span>
+  </div>
+</footer>
+</body>
+</html>
