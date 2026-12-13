@@ -15,9 +15,9 @@ window.SITE_CONFIG = {
   AVAILABILITY_TEXT: "Accepting new managed-service clients",
   FOOTER_TAGLINE: "Application · Cloud infrastructure · DevOps operations",
 
-  CONTACT_EMAIL: "hello@dharguntech.com",
-  CONTACT_PHONE: "+91 00000 00000",
-  WHATSAPP_NUMBER: "910000000000",
+  CONTACT_EMAIL: "vijendra.devops@gmail.com",
+  CONTACT_PHONE: "+91 7665280029",
+  WHATSAPP_NUMBER: "917665280029",
   LINKEDIN_URL: "https://www.linkedin.com/",
   LOCATION: "Jaipur, India · Serving clients worldwide",
 
