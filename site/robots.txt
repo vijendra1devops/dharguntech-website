@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://www.dharguntech.co.in/sitemap.xml
