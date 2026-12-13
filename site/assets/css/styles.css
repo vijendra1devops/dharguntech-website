@@ -49,7 +49,7 @@ nav.scrolled{background:rgba(7,11,20,.82);backdrop-filter:blur(14px);-webkit-bac
 .menu-btn{display:none;background:none;border:1px solid var(--line2);color:var(--text);border-radius:8px;padding:8px 10px;cursor:pointer}
 
 /* hero */
-.hero{padding:160px 0 100px;min-height:100vh;display:flex;align-items:center}
+.hero{padding:140px 0 70px;display:flex;align-items:center}
 .hero-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center}
 .pill{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border:1px solid var(--line2);border-radius:999px;font-size:.8rem;color:var(--muted);background:rgba(255,255,255,.02)}
 .dot{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 0 rgba(52,211,153,.7);animation:pulse 2s infinite}
@@ -59,7 +59,7 @@ nav.scrolled{background:rgba(7,11,20,.82);backdrop-filter:blur(14px);-webkit-bac
 .hero p.lead{font-size:1.12rem;color:var(--muted);max-width:560px}
 .hero-cta{display:flex;gap:14px;margin-top:34px;flex-wrap:wrap}
 .cloud-row{display:flex;gap:10px;margin-top:40px;flex-wrap:wrap;align-items:center}
-.cloud-row span.lbl{font-size:.78rem;color:var(--dim);text-transform:uppercase;letter-spacing:.14em;margin-right:6px}
+.cloud-row span.lbl{width:100%;font-size:.78rem;color:var(--dim);text-transform:uppercase;letter-spacing:.14em;margin-bottom:2px}
 .chip{padding:6px 12px;border-radius:8px;font-size:.82rem;font-weight:600;border:1px solid}
 .chip.az{color:var(--azure);border-color:rgba(59,155,245,.35);background:rgba(59,155,245,.08)}
 .chip.aw{color:var(--aws);border-color:rgba(255,159,28,.35);background:rgba(255,159,28,.08)}
